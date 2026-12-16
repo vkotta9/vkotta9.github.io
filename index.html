@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vijay Kumar Kotta — Software & AI Engineer</title>
+<meta name="description" content="Vijay Kumar Kotta: MS Computer Science at the University at Buffalo, 3 years of backend and cloud engineering at Accenture, building AI applications.">
+<meta property="og:title" content="Vijay Kumar Kotta — Software & AI Engineer">
+<meta property="og:description" content="Backend and cloud engineer (3 years at Accenture), MS CS at the University at Buffalo, building multi-agent AI applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F7FB; --surface:#FFFFFF; --ink:#182A45; --ink-2:#4A5B74; --line:#D9E1EC;
+  --signal:#0F7C78; --signal-soft:#DDF0EE; --amber:#C98A1B;
+  --radius-lg:18px; --radius-sm:8px;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --body:"IBM Plex Sans", system-ui, sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#0F1A2B; --surface:#16243A; --ink:#E7EEF8; --ink-2:#A7B5C9; --line:#273852;
+  --signal:#4FC3BC; --signal-soft:#14353A; --amber:#E9B24A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+a{color:var(--signal);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:6px;z-index:10}
+.skip:focus{left:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;color:var(--ink)}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.02em;margin-bottom:28px}
+h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.muted{color:var(--ink-2)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:800 20px var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;align-items:center}
+.nav ul a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:15px}
+.nav ul a:hover{color:var(--ink)}
+.theme{display:grid;place-items:center;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:16px}
+.menu-btn{display:none}
+
+/* hero */
+.hero{padding-top:72px;padding-bottom:40px}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,92px);font-weight:800;letter-spacing:-.035em;line-height:.95;margin-bottom:22px}
+.hero .lede{font-size:20px;max-width:34ch;color:var(--ink-2);margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-1px)}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:var(--radius-lg);overflow:hidden;background:var(--signal-soft);border:1px solid var(--line)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait .mono{position:absolute;inset:0;display:grid;place-items:center;font:800 88px var(--display);color:var(--signal);letter-spacing:-.04em}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:18px 20px 18px 0}
+.facts div+div{padding-left:20px;border-left:1px solid var(--line)}
+.facts strong{display:block;font:700 18px var(--display)}
+.facts span{color:var(--ink-2);font-size:15px}
+
+/* pipeline */
+.pipeline{margin:40px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:26px 26px 20px}
+.pipeline figcaption{font-size:15px;color:var(--ink-2);margin-top:12px}
+.pipeline svg{width:100%;height:auto;display:block}
+.pipe-label{font:600 13px var(--body);fill:var(--ink)}
+.pipe-sub{font:400 12px var(--body);fill:var(--ink-2)}
+.pipe-node{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.pipe-node.hot{stroke:var(--signal);stroke-width:2}
+.pipe-track{stroke:var(--line);stroke-width:2;fill:none}
+.order{fill:var(--amber)}
+
+/* sections */
+section{padding:72px 0;scroll-margin-top:64px}
+section + section{border-top:1px solid var(--line)}
+.about p{font-size:19px;max-width:64ch}
+
+/* timeline */
+.timeline{position:relative;padding-left:30px}
+.timeline:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:40px}
+.tl-item:last-child{margin-bottom:0}
+.tl-item:before{content:"";position:absolute;left:-30px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--signal)}
+.tl-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.tl-when{color:var(--ink-2);font-size:15px;white-space:nowrap}
+.tl-org{color:var(--ink-2);margin-bottom:12px}
+ul.points{margin:0;padding-left:20px;max-width:78ch}
+ul.points li{margin-bottom:8px}
+ul.points li::marker{color:var(--signal)}
+
+/* projects */
+.featured{display:grid;grid-template-columns:1fr 1fr;gap:36px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:36px;margin-bottom:28px}
+.featured h3{font-size:34px;margin-bottom:6px}
+.proj-meta{color:var(--ink-2);font-size:15px;margin-bottom:16px}
+.metrics{display:grid;gap:14px;align-content:start}
+.metric{border-left:3px solid var(--signal);padding:4px 0 4px 16px}
+.metric b{display:block;font:800 30px var(--display);letter-spacing:-.02em}
+.metric span{color:var(--ink-2);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.tags li{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--signal-soft);color:var(--ink)}
+.links{display:flex;gap:16px;margin-top:18px;font-weight:600}
+details.more{margin-top:16px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--signal)}
+details.more ul{margin-top:12px}
+.proj-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.proj{border-top:3px solid var(--ink);padding-top:20px}
+.proj h3{margin-bottom:6px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px}
+.skills h3{font-size:18px;margin-bottom:10px}
+.skills p{color:var(--ink-2);font-size:16px}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.edu article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:24px}
+.edu .grade{font:800 28px var(--display);color:var(--signal);margin-top:10px}
+.extra{margin-top:28px;max-width:78ch}
+
+/* contact */
+.contact h2{font-size:clamp(36px,6vw,64px);letter-spacing:-.03em;max-width:16ch}
+.contact .row{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px;font-size:18px;font-weight:600}
+footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  .hero-grid,.featured,.proj-pair,.edu{grid-template-columns:1fr}
+  .portrait{max-width:300px}
+  .facts{grid-template-columns:1fr}
+  .facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .nav ul{display:none;position:absolute;top:64px;right:16px;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+  .nav ul.open{display:flex}
+  .menu-btn{display:inline-block;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px var(--body);cursor:pointer}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .order{display:none} .btn:hover{transform:none} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Vijay Kotta</a>
+    <nav aria-label="Main">
+      <button class="menu-btn" aria-expanded="false" aria-controls="navlist">Menu</button>
+      <ul id="navlist">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="theme" aria-label="Switch color theme" title="Switch color theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="i-moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <h1>Vijay Kumar Kotta</h1>
+        <p class="lede">I build backend systems that move real traffic, and AI applications that put them to work.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+          <a class="btn" href="https://github.com/vkotta9" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/vijay-kumar-kotta-b30104173" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="assets/photo.jpg" alt="Portrait of Vijay Kumar Kotta" onerror="this.remove()">
+        <div class="mono" aria-hidden="true">VK</div>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div><strong>MS Computer Science</strong><span>University at Buffalo, graduating Feb 2027</span></div>
+      <div><strong>3 years at Accenture</strong><span>Backend and cloud engineering, 2022–2025</span></div>
+      <div><strong>Open to full-time roles</strong><span>Software, backend and AI/ML engineering</span></div>
+    </div>
+
+    <figure class="pipeline" aria-label="Diagram of the order pipeline from Vijay's Accenture work">
+      <svg viewBox="0 0 1000 150" role="img" aria-labelledby="pipe-title">
+        <title id="pipe-title">Orders flow from the order API through Azure Service Bus and Event Hubs to Java microservices and storage</title>
+        <path class="pipe-track" d="M110 70 H890"/>
+        <g>
+          <rect class="pipe-node" x="20" y="35" width="180" height="70" rx="12"/>
+          <text class="pipe-label" x="110" y="66" text-anchor="middle">Order APIs</text>
+          <text class="pipe-sub" x="110" y="86" text-anchor="middle">RESTful, Java</text>
+        </g>
+        <g>
+          <rect class="pipe-node hot" x="275" y="35" width="200" height="70" rx="12"/>
+          <text class="pipe-label" x="375" y="66" text-anchor="middle">Service Bus + Event Hubs</text>
+          <text class="pipe-sub" x="375" y="86" text-anchor="middle">async queues</text>
+        </g>
+        <g>
+          <rect class="pipe-node" x="550" y="35" width="180" height="70" rx="12"/>
+          <text class="pipe-label" x="640" y="66" text-anchor="middle">Microservices</text>
+          <text class="pipe-sub" x="640" y="86" text-anchor="middle">Apache Camel</text>
+        </g>
+        <g>
+          <rect class="pipe-node" x="805" y="35" width="175" height="70" rx="12"/>
+          <text class="pipe-label" x="892" y="66" text-anchor="middle">SQL, MongoDB</text>
+          <text class="pipe-sub" x="892" y="86" text-anchor="middle">Azure Storage</text>
+        </g>
+        <g id="orders"></g>
+        <text class="pipe-sub" x="500" y="140" text-anchor="middle">75K–100K orders a day for a 1M+ user e-commerce platform</text>
+      </svg>
+      <figcaption>The order pipeline I worked on at Accenture, on Microsoft Azure and Kubernetes.</figcaption>
+    </figure>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <h2>About</h2>
+      <p>I'm a Master's student in Computer Science at the University at Buffalo, graduating in February 2027. Before that I spent 3 years at Accenture building backend services and cloud systems in Java, Python and SQL on Microsoft Azure and Kubernetes, including asynchronous pipelines that handled 75K–100K orders a day.</p>
+      <p>Today I build full-stack and multi-agent AI applications with Python, FastAPI, PostgreSQL and the Model Context Protocol. I care about the unglamorous parts: latency, memory, security and tests that run on every push.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <article class="tl-item">
+          <div class="tl-head"><h3>Associate Software Engineer</h3><span class="tl-when">Sep 2022 – Jul 2025</span></div>
+          <div class="tl-org">Accenture Solutions Pvt. Ltd., Hyderabad, India</div>
+          <ul class="points">
+            <li>Engineered backend order-processing services and asynchronous pipelines handling 75K–100K daily orders for a 1M+ user e-commerce platform using Java, Azure Service Bus, and Azure Event Hubs, backed by SQL, MongoDB, and Azure Storage Accounts.</li>
+            <li>Increased message throughput by 32% and sped up end-to-end order processing by decomposing legacy workflows into independent Java microservices, Apache Camel integration interfaces, and RESTful APIs on Microsoft Azure.</li>
+            <li>Cut microservice deployment time by 67% (from 1 hour to 20 minutes) across existing workflows by automating CI/CD build and release pipelines using Docker, Azure DevOps, and Kubernetes.</li>
+            <li>Improved production health visibility and shortened disruption response across integration services by building Splunk and Geneva (Jarvis) monitoring dashboards with automated incident alerting.</li>
+            <li>Helped achieve a 6-hour customer support ticket SLA and standardized incident triage across backend workflows by using Generative AI to analyze reported incidents and author technical architecture docs and step-by-step incident response guides.</li>
+            <li>Reduced post-release integration errors by 15% and sped up onboarding across a 6-member engineering team by conducting peer code reviews, mentoring 3 junior developers, and coordinating QA, DevOps, and support handoffs in Agile/Scrum sprints.</li>
+          </ul>
+        </article>
+        <article class="tl-item">
+          <div class="tl-head"><h3>Master of Science, Computer Science and Engineering</h3><span class="tl-when">Aug 2025 – Feb 2027</span></div>
+          <div class="tl-org">University at Buffalo, State University of New York, GPA 3.82/4.0</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+
+      <article class="featured">
+        <div>
+          <h3>JobPilot AI</h3>
+          <div class="proj-meta">Job search and application platform, Oct 2026 – present, live</div>
+          <p>A full-stack job management portal that brings job discovery, profile-matched shortlisting, AI résumé reviews and application tracking into one place, with independent AI agents connected through a Model Context Protocol (MCP) layer.</p>
+          <ul class="tags">
+            <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li><li>Docker</li><li>Multi-agent systems</li><li>MCP</li><li>pytest</li><li>GitHub Actions</li><li>Render</li>
+          </ul>
+          <div class="links"><a href="https://jobpilot-ai-45bq.onrender.com/" target="_blank" rel="noopener">Open the live app</a></div>
+          <details class="more">
+            <summary>What I built</summary>
+            <ul class="points">
+              <li>Architected, deployed, and end-to-end tested a live full-stack job management portal using Python, FastAPI, and PostgreSQL, unifying job discovery, profile-matched shortlisting, AI resume reviews, and application tracking.</li>
+              <li>Orchestrated independent AI agents across core workflows (job search, resume review, and application tracking), connecting backend services and external tools through a standardized Model Context Protocol (MCP) layer.</li>
+              <li>Integrated multiple official job-board APIs and feeds using scheduled, batched calls with automated retries and HTTP 429 rate-limit back-off, powering an explainable ATS scoring engine that incrementally evaluates new or updated postings for resume-to-role fit.</li>
+              <li>Protected multi-user sessions, stored API keys, and critical actions against unauthorized access by implementing per-user data isolation, encrypted authentication and key storage (scrypt, Fernet, hashed tokens), strict CSP, rate limiting, and a server-enforced approval gate.</li>
+              <li>Improved production reliability across job matching, service startup, and PDF generation by adding feed verification, removing boot-time re-scoring that failed health checks, and bundling valid PDF fonts.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b>3.3 s → 150 ms</b><span>dashboard response time, by querying only needed columns and moving large searches to background threads</span></div>
+          <div class="metric"><b>~400 MB less memory</b><span>from ~790 MB, so the app fits a 512 MB instance</span></div>
+          <div class="metric"><b>199 automated tests</b><span>on SQLite and PostgreSQL in GitHub Actions on every push, with live post-deploy checks</span></div>
+        </div>
+      </article>
+
+      <div class="proj-pair">
+        <article class="proj">
+          <h3>Software effort estimation</h3>
+          <div class="proj-meta">Ensemble machine learning, Apr 2022</div>
+          <p>A preprocessing and benchmarking pipeline across 6 historical software-project datasets (COCOMO, Desharnais, NASA, China, Maxwell, Kemerer), comparing 5 regression models and a VotingRegressor ensemble on 6 metrics. Tree-based boosters clearly beat linear baselines on small-sample effort data.</p>
+          <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>XGBoost</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li></ul>
+        </article>
+        <article class="proj">
+          <h3>Video captioning for assistive vision</h3>
+          <div class="proj-meta">Deep learning, Dec 2021, team of 4</div>
+          <p>A real-time system that describes a visually impaired user's surroundings aloud: OpenCV grabs a webcam frame every 3 seconds, a ResNet50 encoder extracts features, and an LSTM decoder with GloVe embeddings writes the caption. Trained on Flickr8k (8,091 images).</p>
+          <ul class="tags"><li>TensorFlow/Keras</li><li>OpenCV</li><li>ResNet50</li><li>LSTM</li><li>GloVe</li><li>Flask</li><li>pyttsx3</li></ul>
+          <div class="links"><a href="https://github.com/vkotta9/video-captioning-assistive-vision" target="_blank" rel="noopener">View code on GitHub</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div><h3>Languages</h3><p>Java, Python, SQL, JavaScript, TypeScript, C</p></div>
+        <div><h3>Backend, APIs and security</h3><p>Microservices, RESTful APIs, FastAPI, Flask, Apache Camel, Azure Service Bus, Azure Event Hubs, data structures and algorithms, OOP, API security (scrypt, Fernet, CSP, rate limiting)</p></div>
+        <div><h3>Databases and storage</h3><p>SQL Server, PostgreSQL, MySQL, Oracle, MongoDB, SQLite, Azure Storage Accounts</p></div>
+        <div><h3>Cloud, DevOps and monitoring</h3><p>Microsoft Azure, Azure DevOps, AWS, Kubernetes, Docker, CI/CD, GitHub Actions, Render, pytest, Git, Splunk, Geneva (Jarvis), Agile/Scrum</p></div>
+        <div><h3>AI and machine learning</h3><p>Multi-agent systems, Model Context Protocol (MCP), generative AI, LLM APIs (OpenAI, Gemini), machine learning, deep learning, NLP, computer vision, PyTorch, TensorFlow/Keras, Scikit-learn, XGBoost, OpenCV, NumPy, Pandas, Matplotlib</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="edu">
+        <article>
+          <h3>University at Buffalo, State University of New York</h3>
+          <p class="muted">Master of Science in Computer Science and Engineering<br>Buffalo, NY, Aug 2025 – Feb 2027 (expected)</p>
+          <div class="grade">GPA 3.82 / 4.0</div>
+        </article>
+        <article>
+          <h3>GMR Institute of Technology</h3>
+          <p class="muted">Bachelor of Technology in Computer Science and Engineering<br>Rajam, India, Jul 2018 – Jul 2022</p>
+          <div class="grade">CGPA 8.34 / 10</div>
+        </article>
+      </div>
+      <div class="extra">
+        <p><strong>Publication.</strong> “A Methodical Analysis on Image Captioning Techniques,” Journal of Advanced Research in Image Processing and Applications, Vol. 4, Issue 1, 2021.</p>
+        <p><strong>Leadership and competitions.</strong> Student Coordinator (Technical Lead), Computer Society of India, 2022. Winner of Bug Hunting, Blind Coding and Pair Programming (ACM).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's talk about your team's next system.</h2>
+      <p class="muted">I'm looking for full-time software, backend and AI/ML engineering roles in the US.</p>
+      <div class="row">
+        <a href="mailto:vijaykumarkotta9@gmail.com">vijaykumarkotta9@gmail.com</a>
+        <a href="https://linkedin.com/in/vijay-kumar-kotta-b30104173" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/vkotta9" target="_blank" rel="noopener">GitHub</a>
+        <a href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Vijay Kumar Kotta. Hosted on GitHub Pages.</div>
+</footer>
+
+<script>
+// theme
+(function(){
+  const root=document.documentElement, key='vk-theme';
+  let saved=null; try{saved=localStorage.getItem(key)}catch(e){}
+  const prefersDark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=saved||(prefersDark?'dark':'light');
+  document.querySelector('.theme').addEventListener('click',()=>{
+    root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+    try{localStorage.setItem(key,root.dataset.theme)}catch(e){}
+  });
+})();
+// mobile menu
+(function(){
+  const b=document.querySelector('.menu-btn'), l=document.getElementById('navlist');
+  b.addEventListener('click',()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  l.addEventListener('click',e=>{if(e.target.tagName==='A'){l.classList.remove('open');b.setAttribute('aria-expanded',false)}});
+})();
+// the one animation: orders flowing through the pipeline
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const g=document.getElementById('orders'), NS='http://www.w3.org/2000/svg', n=9, dur=6000;
+  const dots=[...Array(n)].map(()=>{const c=document.createElementNS(NS,'circle');c.setAttribute('r','6');c.setAttribute('class','order');c.setAttribute('cy','70');g.appendChild(c);return c});
+  const x0=200,x1=805;
+  function frame(t){
+    dots.forEach((d,i)=>{
+      const p=((t/dur)+i/n)%1;
+      d.setAttribute('cx',x0+(x1-x0)*p);
+      d.setAttribute('opacity',p<.05?p/.05:p>.95?(1-p)/.05:1);
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
