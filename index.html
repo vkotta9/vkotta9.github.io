@@ -58,7 +58,7 @@ header.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--pa
 .btn.primary{background:var(--ink);color:var(--paper)}
 .btn:hover{transform:translateY(-1px)}
 .portrait{position:relative;aspect-ratio:4/5;border-radius:var(--radius-lg);overflow:hidden;background:var(--signal-soft);border:1px solid var(--line)}
-.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .portrait .mono{position:absolute;inset:0;display:grid;place-items:center;font:800 88px var(--display);color:var(--signal);letter-spacing:-.04em}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .facts div{padding:18px 20px 18px 0}
@@ -177,8 +177,8 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
         </div>
       </div>
       <div class="portrait">
-        <img src="assets/photo.jpg" alt="Portrait of Vijay Kumar Kotta" onerror="this.remove()">
         <div class="mono" aria-hidden="true">VK</div>
+        <img src="assets/photo.jpg" alt="Portrait of Vijay Kumar Kotta" onerror="this.remove()">
       </div>
     </div>
 
