@@ -69,6 +69,17 @@ header.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--pa
 /* pipeline */
 .pipeline{margin:40px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:26px 26px 20px}
 .pipeline figcaption{font-size:15px;color:var(--ink-2);margin-top:12px}
+.pipeline{border:2px solid var(--signal);box-shadow:0 10px 30px rgba(15,124,120,.12);padding:28px}
+.pipe-head{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.logo.sm{width:44px;height:44px;border-radius:12px}
+.pipe-kicker{font-size:14px;font-weight:600;color:var(--signal)}
+.pipe-title{font-size:26px;margin:2px 0 0;letter-spacing:-.02em}
+.pipe-link{margin-left:auto;font-weight:600;font-size:15px;color:var(--signal);white-space:nowrap}
+.pipe-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.pipe-stats div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pipe-stats b{display:block;font:800 26px var(--display);color:var(--ink);letter-spacing:-.02em}
+.pipe-stats span{font-size:14px;color:var(--ink-2)}
+@media (max-width:860px){.pipe-stats{grid-template-columns:1fr 1fr}.pipe-link{display:none}}
 .pipeline svg{width:100%;height:auto;display:block}
 .pipe-label{font:600 13px var(--body);fill:var(--ink)}
 .pipe-sub{font:400 12px var(--body);fill:var(--ink-2)}
@@ -140,6 +151,7 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;box-shadow:0 1px 0 var(--line)}
 .badge{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:800 18px var(--display);letter-spacing:-.02em}
 .logo{flex:none;width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(24,42,69,.08);object-fit:contain;display:block}
+.subname{font:700 17px var(--display);color:var(--signal);margin:-4px 0 6px}
 .job{display:flex;gap:24px;align-items:flex-start}
 .job-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:4px}
 .when{color:var(--ink-2);font-size:15px;margin:0}
@@ -243,7 +255,21 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
     </div>
 
     <figure class="pipeline" aria-label="Diagram of the order pipeline from Vijay's Accenture work">
-      <svg viewBox="0 0 1000 150" role="img" aria-labelledby="pipe-title">
+      <div class="pipe-head">
+        <img class="logo sm" src="assets/logo-accenture.png" alt="Accenture logo" width="44" height="44">
+        <div>
+          <div class="pipe-kicker">From my work at Accenture, 2022–2025</div>
+          <h2 class="pipe-title">The order pipeline I engineered</h2>
+        </div>
+        <a class="pipe-link" href="#experience">See the full role</a>
+      </div>
+      <div class="pipe-stats">
+        <div><b>75K–100K</b><span>orders processed a day</span></div>
+        <div><b>1M+</b><span>users on the e-commerce platform</span></div>
+        <div><b>32%</b><span>higher message throughput</span></div>
+        <div><b>67%</b><span>faster deployments (1 h to 20 min)</span></div>
+      </div>
+      <svg viewBox="0 0 1000 120" role="img" aria-labelledby="pipe-title">
         <title id="pipe-title">Orders flow from the order API through Azure Service Bus and Event Hubs to Java microservices and storage</title>
         <path class="pipe-track" d="M110 70 H890"/>
         <g id="orders"></g>
@@ -267,9 +293,8 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
           <text class="pipe-label" x="892" y="66" text-anchor="middle">SQL, MongoDB</text>
           <text class="pipe-sub" x="892" y="86" text-anchor="middle">Azure Storage</text>
         </g>
-                <text class="pipe-sub" x="500" y="140" text-anchor="middle">75K–100K orders a day for a 1M+ user e-commerce platform</text>
       </svg>
-      <figcaption>The order pipeline I worked on at Accenture, on Microsoft Azure and Kubernetes.</figcaption>
+      <figcaption>Java microservices on Microsoft Azure and Kubernetes: orders flow from REST APIs through Azure Service Bus and Event Hubs to Apache Camel services and SQL and MongoDB stores.</figcaption>
     </figure>
   </div>
 
@@ -347,6 +372,7 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
       <article class="featured">
         <div>
           <h3>JobPilot AI</h3>
+          <div class="subname">Multi-Agent Orchestration System</div>
           <div class="proj-meta">Job search and application platform, Oct 2026 – present, live</div>
           <p>A full-stack job management portal that brings job discovery, profile-matched shortlisting, AI resume reviews and application tracking into one place, with independent AI agents connected through a Model Context Protocol (MCP) layer.</p>
           <ul class="tags">
