@@ -129,6 +129,50 @@ details.more ul{margin-top:12px}
 .contact .row{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px;font-size:18px;font-weight:600}
 footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px solid var(--line)}
 
+
+/* refresh: section heads, cards, chips, badges */
+.hello{font:600 18px var(--body);color:var(--signal);margin:0 0 8px}
+.hero .sub{font-size:19px;color:var(--ink);margin:0 0 10px;max-width:40ch}
+.hero .lede{margin-bottom:28px}
+.sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.sec-head h2{margin:0}
+.sec-head p{margin:0;color:var(--ink-2);font-size:17px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;box-shadow:0 1px 0 var(--line)}
+.badge{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:800 18px var(--display);letter-spacing:-.02em}
+.job{display:flex;gap:24px;align-items:flex-start}
+.job-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:4px}
+.when{color:var(--ink-2);font-size:15px;margin:0}
+.org{color:var(--ink-2);margin:0 0 14px}
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start}
+.about-grid b{color:var(--ink);font-weight:600}
+.contact-list{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:24px}
+.contact-list dt{font-weight:600;color:var(--ink-2);font-size:15px}
+.contact-list dd{margin:0;font-size:16px}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.edu article{display:flex;gap:20px;align-items:flex-start;padding:28px}
+.edu h3{font-size:20px;margin-bottom:6px}
+.edu .org{margin-bottom:2px}
+.edu .grade{font:800 30px var(--display);color:var(--signal);margin-top:14px;letter-spacing:-.02em}
+.edu .grade span{font-size:16px;color:var(--ink-2);font-weight:600}
+.proj.card{border-top:1px solid var(--line);padding:28px}
+.pub h3{font-size:22px;margin-bottom:6px}
+.pub p:last-child{margin-bottom:0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px 24px}
+.skill-card:first-child{grid-column:1/-1}
+.skill-card h3{font-size:17px;margin-bottom:14px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-size:14px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.lead{margin-top:20px}
+.lead h3{font-size:17px;margin-bottom:10px}
+.lead p{margin:0 0 6px;color:var(--ink-2)}
+.lead b{color:var(--ink)}
+.contact .big{font-size:19px;max-width:60ch;margin-bottom:24px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){
+  .about-grid,.edu{grid-template-columns:1fr}
+  .job{flex-direction:column}
+}
 @media (max-width:860px){
   .hero-grid,.featured,.proj-pair,.edu{grid-template-columns:1fr}
   .portrait{max-width:300px}
@@ -152,9 +196,10 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
       <ul id="navlist">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
         <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#skills">Skills</a></li>
         <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><button class="theme" aria-label="Switch color theme" title="Switch color theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="i-moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></li>
@@ -167,8 +212,10 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
   <div class="wrap hero" id="top">
     <div class="hero-grid">
       <div>
+        <p class="hello">Hello, I'm</p>
         <h1>Vijay Kumar Kotta</h1>
-        <p class="lede">I build backend systems that move real traffic, and AI applications that put them to work.</p>
+        <p class="sub">Master's student in Computer Science at <b>University at Buffalo</b>, previously Software Engineer at <b>Accenture</b>.</p>
+        <p class="lede">I build backend systems that move real traffic, and machine learning and AI applications that put them to work.</p>
         <div class="cta">
           <a class="btn primary" href="#projects">View projects</a>
           <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a>
@@ -183,15 +230,16 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
     </div>
 
     <div class="facts">
-      <div><strong>MS Computer Science</strong><span>University at Buffalo, graduating Feb 2027</span></div>
+      <div><strong>MS Computer Science</strong><span>University at Buffalo, GPA 3.82, graduating Feb 2027</span></div>
       <div><strong>3 years at Accenture</strong><span>Backend and cloud engineering, 2022–2025</span></div>
-      <div><strong>Open to full-time roles</strong><span>Software, backend and AI/ML engineering</span></div>
+      <div><strong>Open to full-time roles</strong><span>Machine learning, AI and software engineering</span></div>
     </div>
 
     <figure class="pipeline" aria-label="Diagram of the order pipeline from Vijay's Accenture work">
       <svg viewBox="0 0 1000 150" role="img" aria-labelledby="pipe-title">
         <title id="pipe-title">Orders flow from the order API through Azure Service Bus and Event Hubs to Java microservices and storage</title>
         <path class="pipe-track" d="M110 70 H890"/>
+        <g id="orders"></g>
         <g>
           <rect class="pipe-node" x="20" y="35" width="180" height="70" rx="12"/>
           <text class="pipe-label" x="110" y="66" text-anchor="middle">Order APIs</text>
@@ -212,8 +260,7 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
           <text class="pipe-label" x="892" y="66" text-anchor="middle">SQL, MongoDB</text>
           <text class="pipe-sub" x="892" y="86" text-anchor="middle">Azure Storage</text>
         </g>
-        <g id="orders"></g>
-        <text class="pipe-sub" x="500" y="140" text-anchor="middle">75K–100K orders a day for a 1M+ user e-commerce platform</text>
+                <text class="pipe-sub" x="500" y="140" text-anchor="middle">75K–100K orders a day for a 1M+ user e-commerce platform</text>
       </svg>
       <figcaption>The order pipeline I worked on at Accenture, on Microsoft Azure and Kubernetes.</figcaption>
     </figure>
@@ -221,19 +268,30 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
 
   <section id="about">
     <div class="wrap about">
-      <h2>About</h2>
-      <p>I'm a Master's student in Computer Science at the University at Buffalo, graduating in February 2027. Before that I spent 3 years at Accenture building backend services and cloud systems in Java, Python and SQL on Microsoft Azure and Kubernetes, including asynchronous pipelines that handled 75K–100K orders a day.</p>
-      <p>Today I build full-stack and multi-agent AI applications with Python, FastAPI, PostgreSQL and the Model Context Protocol. I care about the unglamorous parts: latency, memory, security and tests that run on every push.</p>
+      <div class="sec-head"><h2>About</h2><p>Background and focus</p></div>
+      <div class="about-grid">
+        <div>
+          <p>I'm a Master's student in <b>Computer Science</b> at the <b>University at Buffalo</b>, graduating in February 2027. Before that I spent <b>3 years at Accenture</b> building backend services and cloud systems in Java, Python and SQL on Microsoft Azure and Kubernetes, including asynchronous pipelines that handled <b>75K–100K orders a day</b>.</p>
+          <p>I work across <b>machine learning</b> and <b>software engineering</b>: predictive models with Scikit-learn and XGBoost, deep learning for computer vision, and full-stack, multi-agent AI applications with Python, FastAPI, PostgreSQL and the Model Context Protocol. I care about the unglamorous parts: latency, memory, security and tests that run on every push.</p>
+        </div>
+        <dl class="contact-list">
+          <dt>Email</dt><dd><a href="mailto:vijaykumarkotta9@gmail.com">vijaykumarkotta9@gmail.com</a></dd>
+          <dt>Phone</dt><dd><a href="tel:+16674507561">+1 (667) 450-7561</a></dd>
+          <dt>Location</dt><dd>Buffalo, NY</dd>
+          <dt>Profiles</dt><dd><a href="https://github.com/vkotta9" target="_blank" rel="noopener">GitHub</a>, <a href="https://linkedin.com/in/vijay-kumar-kotta-b30104173" target="_blank" rel="noopener">LinkedIn</a></dd>
+        </dl>
+      </div>
     </div>
   </section>
 
   <section id="experience">
     <div class="wrap">
-      <h2>Experience</h2>
-      <div class="timeline">
-        <article class="tl-item">
-          <div class="tl-head"><h3>Associate Software Engineer</h3><span class="tl-when">Sep 2022 – Jul 2025</span></div>
-          <div class="tl-org">Accenture Solutions Pvt. Ltd., Hyderabad, India</div>
+      <div class="sec-head"><h2>Experience</h2><p>Where I've worked</p></div>
+      <article class="job card">
+        <div class="badge" aria-hidden="true">A</div>
+        <div>
+          <div class="job-head"><h3>Associate Software Engineer</h3><span class="when">Sep 2022 – Jul 2025</span></div>
+          <div class="org">Accenture Solutions Pvt. Ltd., Hyderabad, India</div>
           <ul class="points">
             <li>Engineered backend order-processing services and asynchronous pipelines handling 75K–100K daily orders for a 1M+ user e-commerce platform using Java, Azure Service Bus, and Azure Event Hubs, backed by SQL, MongoDB, and Azure Storage Accounts.</li>
             <li>Analyzed large-scale order and message-flow data with SQL queries across SQL Server and MongoDB to trace failed and delayed orders, identify recurring failure patterns, and drive data-backed fixes to production pipelines.</li>
@@ -244,10 +302,32 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
             <li>Partnered with product owners, QA, and DevOps to translate business requirements into scalable, production-ready backend features on Microsoft Azure, delivering them through Agile/Scrum sprints.</li>
             <li>Reduced post-release integration errors by 15% and sped up onboarding across a 6-member engineering team by conducting peer code reviews, mentoring 3 junior developers, and coordinating QA, DevOps, and support handoffs in Agile/Scrum sprints.</li>
           </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head"><h2>Education</h2><p>Degrees</p></div>
+      <div class="edu">
+        <article class="card">
+          <div class="badge" aria-hidden="true">UB</div>
+          <div>
+            <h3>University at Buffalo, State University of New York</h3>
+            <p class="org">Master of Science in Computer Science and Engineering</p>
+            <p class="when">Buffalo, NY, Aug 2025 – Feb 2027 (expected)</p>
+            <div class="grade">GPA 3.82 <span>/ 4.0</span></div>
+          </div>
         </article>
-        <article class="tl-item">
-          <div class="tl-head"><h3>Master of Science, Computer Science and Engineering</h3><span class="tl-when">Aug 2025 – Feb 2027</span></div>
-          <div class="tl-org">University at Buffalo, State University of New York, GPA 3.82/4.0</div>
+        <article class="card">
+          <div class="badge" aria-hidden="true">GMR</div>
+          <div>
+            <h3>GMR Institute of Technology</h3>
+            <p class="org">Bachelor of Technology in Computer Science and Engineering</p>
+            <p class="when">Rajam, India, Jul 2018 – Jul 2022</p>
+            <div class="grade">CGPA 8.34 <span>/ 10</span></div>
+          </div>
         </article>
       </div>
     </div>
@@ -255,7 +335,7 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
 
   <section id="projects">
     <div class="wrap">
-      <h2>Projects</h2>
+      <div class="sec-head"><h2>Projects</h2><p>Highlights</p></div>
 
       <article class="featured">
         <div>
@@ -312,13 +392,13 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
       </article>
 
       <div class="proj-pair">
-        <article class="proj">
+        <article class="proj card">
           <h3>Software development effort estimation</h3>
           <div class="proj-meta">Genetic Algorithm with stacking, May 2022, team of 6</div>
           <p>Predicts how much effort a software project will take, on 4 public PROMISE datasets (China, COCOMO81, Maxwell, Desharnais). A Genetic Algorithm picks the features, 6 regression models are tuned with GridSearchCV and stacked in a StackingRegressor, reaching R² of 0.956 on China and 0.886 on Maxwell, better than every single model and published baseline on RMSE for both. Deployed as a Flask web app.</p>
           <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>XGBoost</li><li>Genetic Algorithm</li><li>Pandas</li><li>NumPy</li><li>Flask</li></ul>
         </article>
-        <article class="proj">
+        <article class="proj card">
           <h3>Video captioning for assistive vision</h3>
           <div class="proj-meta">Deep learning, Dec 2021, team of 4</div>
           <p>A real-time system that describes a visually impaired user's surroundings aloud: OpenCV grabs a webcam frame every 3 seconds, a ResNet50 encoder extracts features, and an LSTM decoder with GloVe embeddings writes the caption. Trained on Flickr8k (8,091 images).</p>
@@ -329,57 +409,45 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
     </div>
   </section>
 
-  <section id="skills">
+  <section id="research">
     <div class="wrap">
-      <h2>Skills</h2>
-      <div class="skills">
-        <div><h3>Languages</h3><p>Java, Python, SQL, JavaScript, TypeScript, C</p></div>
-        <div><h3>Backend, APIs and security</h3><p>Microservices, RESTful APIs, FastAPI, Flask, Apache Camel, Azure Service Bus, Azure Event Hubs, data structures and algorithms, OOP, API security (scrypt, Fernet, CSP, rate limiting)</p></div>
-        <div><h3>Databases and storage</h3><p>SQL Server, PostgreSQL, MySQL, Oracle, MongoDB, SQLite, Azure Storage Accounts</p></div>
-        <div><h3>Cloud, DevOps and monitoring</h3><p>Microsoft Azure, Azure DevOps, AWS, Kubernetes, Docker, CI/CD, GitHub Actions, Render, pytest, Git, Splunk, Geneva (Jarvis), Agile/Scrum</p></div>
-        <div><h3>AI and machine learning</h3><p>Multi-agent systems, Model Context Protocol (MCP), generative AI, LLM APIs (OpenAI, Gemini), machine learning, deep learning, NLP, computer vision, PyTorch, TensorFlow/Keras, Scikit-learn, XGBoost, OpenCV, NumPy, Pandas, Matplotlib</p></div>
-      </div>
+      <div class="sec-head"><h2>Research</h2><p>Publication</p></div>
+      <article class="card pub">
+        <h3>A Methodical Analysis on Image Captioning Techniques</h3>
+        <p class="org">Journal of Advanced Research in Image Processing and Applications, Vol. 4, Issue 1, 2021</p>
+        <p>A survey of computer vision and neural image captioning methods.</p>
+      </article>
     </div>
   </section>
 
-  <section id="education">
+  <section id="skills">
     <div class="wrap">
-      <h2>Education</h2>
-      <div class="edu">
-        <article>
-          <h3>University at Buffalo, State University of New York</h3>
-          <p class="muted">Master of Science in Computer Science and Engineering<br>Buffalo, NY, Aug 2025 – Feb 2027 (expected)</p>
-          <div class="grade">GPA 3.82 / 4.0</div>
-        </article>
-        <article>
-          <h3>GMR Institute of Technology</h3>
-          <p class="muted">Bachelor of Technology in Computer Science and Engineering<br>Rajam, India, Jul 2018 – Jul 2022</p>
-          <div class="grade">CGPA 8.34 / 10</div>
-        </article>
-      </div>
-      <div class="extra">
-        <p><strong>Publication.</strong> “A Methodical Analysis on Image Captioning Techniques,” Journal of Advanced Research in Image Processing and Applications, Vol. 4, Issue 1, 2021.</p>
-        <p><strong>Leadership and competitions.</strong> Student Coordinator (Technical Lead), Computer Society of India, 2022. Winner of Bug Hunting, Blind Coding and Pair Programming (ACM).</p>
+      <div class="sec-head"><h2>Skills</h2><p>Tools and techniques I use</p></div>
+      <div class="skills"><div class="skill-card"><h3>Machine learning and research</h3><ul class="chips"><li>Machine Learning</li><li>Statistical Modeling</li><li>Predictive Modeling</li><li>Regression</li><li>Ensemble Learning</li><li>Feature Engineering</li><li>Hyperparameter Tuning (GridSearchCV)</li><li>Cross-Validation</li><li>Genetic Algorithm Feature Selection</li><li>Model Evaluation (RMSE, MAE, MSE, R²)</li><li>Deep Learning</li><li>Computer Vision</li><li>Image Captioning</li><li>NLP</li><li>Generative AI</li><li>LLM APIs (OpenAI, Gemini)</li><li>Multi-Agent Systems</li><li>Model Context Protocol (MCP)</li></ul></div><div class="skill-card"><h3>ML libraries</h3><ul class="chips"><li>Scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>TensorFlow/Keras</li><li>OpenCV</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li></ul></div><div class="skill-card"><h3>Languages</h3><ul class="chips"><li>Python</li><li>Java</li><li>SQL</li><li>C</li><li>JavaScript</li><li>TypeScript</li></ul></div><div class="skill-card"><h3>Data and databases</h3><ul class="chips"><li>SQL</li><li>SQL Server</li><li>PostgreSQL</li><li>MySQL</li><li>Oracle</li><li>SQLite</li><li>MongoDB (NoSQL)</li><li>Data Pipelines</li><li>Azure Event Hubs</li><li>Azure Service Bus</li><li>Azure Storage Accounts</li></ul></div><div class="skill-card"><h3>Cloud and production</h3><ul class="chips"><li>Microsoft Azure</li><li>AWS</li><li>Kubernetes</li><li>Docker</li><li>CI/CD</li><li>Azure DevOps</li><li>GitHub Actions</li><li>pytest</li><li>Git</li><li>Splunk</li><li>Geneva (Jarvis)</li></ul></div><div class="skill-card"><h3>Software engineering</h3><ul class="chips"><li>Web Application Development</li><li>Microservices</li><li>RESTful APIs</li><li>FastAPI</li><li>Flask</li><li>Apache Camel</li><li>Data Structures</li><li>Algorithms</li><li>Object-Oriented Programming (OOP)</li><li>Agile/Scrum</li></ul></div></div>
+      <div class="lead card">
+        <h3>Leadership and competitions</h3>
+        <p><b>Student Coordinator (Technical Lead)</b>, Computer Society of India, 2022.</p>
+        <p><b>Winner</b> of Bug Hunting, Blind Coding and Pair Programming contests (ACM).</p>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <h2>Let's talk about your team's next system.</h2>
-      <p class="muted">I'm looking for full-time software, backend and AI/ML engineering roles in the US.</p>
-      <div class="row">
-        <a href="mailto:vijaykumarkotta9@gmail.com">vijaykumarkotta9@gmail.com</a>
-        <a href="https://linkedin.com/in/vijay-kumar-kotta-b30104173" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/vkotta9" target="_blank" rel="noopener">GitHub</a>
-        <a href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <div class="sec-head"><h2>Let's connect</h2></div>
+      <p class="muted big">I'm looking for full-time machine learning, AI and software engineering roles in the US, starting in 2027. If you're hiring or want to talk about a project, reach out.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:vijaykumarkotta9@gmail.com">Email me</a>
+        <a class="btn" href="https://linkedin.com/in/vijay-kumar-kotta-b30104173" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/vkotta9" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Vijay Kumar Kotta. Hosted on GitHub Pages.</div>
+  <div class="wrap foot"><span>© 2026 Vijay Kumar Kotta</span><span>Hosted on GitHub Pages. Built with HTML, CSS and JavaScript.</span></div>
 </footer>
 
 <script>
