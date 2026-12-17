@@ -146,7 +146,7 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Vijay Kotta</a>
+    <a class="brand" href="#top">Vijay Kumar Kotta</a>
     <nav aria-label="Main">
       <button class="menu-btn" aria-expanded="false" aria-controls="navlist">Menu</button>
       <ul id="navlist">
@@ -236,10 +236,12 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
           <div class="tl-org">Accenture Solutions Pvt. Ltd., Hyderabad, India</div>
           <ul class="points">
             <li>Engineered backend order-processing services and asynchronous pipelines handling 75K–100K daily orders for a 1M+ user e-commerce platform using Java, Azure Service Bus, and Azure Event Hubs, backed by SQL, MongoDB, and Azure Storage Accounts.</li>
+            <li>Analyzed large-scale order and message-flow data with SQL queries across SQL Server and MongoDB to trace failed and delayed orders, identify recurring failure patterns, and drive data-backed fixes to production pipelines.</li>
             <li>Increased message throughput by 32% and sped up end-to-end order processing by decomposing legacy workflows into independent Java microservices, Apache Camel integration interfaces, and RESTful APIs on Microsoft Azure.</li>
             <li>Cut microservice deployment time by 67% (from 1 hour to 20 minutes) across existing workflows by automating CI/CD build and release pipelines using Docker, Azure DevOps, and Kubernetes.</li>
             <li>Improved production health visibility and shortened disruption response across integration services by building Splunk and Geneva (Jarvis) monitoring dashboards with automated incident alerting.</li>
             <li>Helped achieve a 6-hour customer support ticket SLA and standardized incident triage across backend workflows by using Generative AI to analyze reported incidents and author technical architecture docs and step-by-step incident response guides.</li>
+            <li>Partnered with product owners, QA, and DevOps to translate business requirements into scalable, production-ready backend features on Microsoft Azure, delivering them through Agile/Scrum sprints.</li>
             <li>Reduced post-release integration errors by 15% and sped up onboarding across a 6-member engineering team by conducting peer code reviews, mentoring 3 junior developers, and coordinating QA, DevOps, and support handoffs in Agile/Scrum sprints.</li>
           </ul>
         </article>
@@ -282,12 +284,39 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
         </div>
       </article>
 
+      <article class="featured">
+        <div>
+          <h3>SunDirect Distributor App</h3>
+          <div class="proj-meta">Stock and dealer tracking app for a satellite TV distributor, Nov 2026 – Dec 2026, field-tested</div>
+          <p>An Android and iPhone app that tracks every SunDirect set-top box by its STB and SMC numbers, from the warehouse carton to the customer's home. Staff add stock by photographing a carton sticker (10 boxes per scan), dealer hand-overs and returns are recorded on both sides, and phone or WhatsApp orders go to the nearest dealer by live location. All records live in the owner's own Google Sheets.</p>
+          <ul class="tags">
+            <li>React</li><li>Capacitor</li><li>Android</li><li>iOS</li><li>Google Apps Script</li><li>Google Sheets</li><li>ML Kit</li><li>ZXing</li><li>Tesseract OCR</li><li>Leaflet</li><li>Playwright</li>
+          </ul>
+          <details class="more">
+            <summary>What I built</summary>
+            <ul class="points">
+              <li>A React progressive web app packaged for Android and iPhone with Capacitor, with English and Telugu screens, mobile number + PIN login, app lock and role-based access for the admin, operators and dealers.</li>
+              <li>A scan engine that reads barcodes and printed numbers from a carton sticker photo (ML Kit, ZXing and Tesseract OCR), pairs each box's STB and SMC numbers, double-checks every read and falls back to a photo or typed entry when the camera fails.</li>
+              <li>A Google Apps Script backend that is the only writer to Google Sheets, using a lock to prevent duplicate or conflicting entries, with weekly backups and protected tabs.</li>
+              <li>Customer details and ID photos encrypted at rest with AES-256 and HMAC-SHA256, so a changed or wrongly shared record shows nothing readable.</li>
+              <li>Nearest-dealer order routing from dealers' shop pins and live location on a Leaflet map, with WhatsApp activation requests and phone notifications for operators.</li>
+              <li>Three rounds of field testing and fixes, including a hang in Capacitor phone plugins on Android that browser tests could not catch, now covered by a test on the real Android bridge.</li>
+            </ul>
+          </details>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b>0 wrong numbers</b><span>across all scan tests, including 26 simulated field conditions; the real sample sticker reads 10 of 10 box pairs from one photo</span></div>
+          <div class="metric"><b>343 automated tests</b><span>192 unit, 105 against the Google Sheets store and 46 end-to-end in Chrome with Playwright</span></div>
+          <div class="metric"><b>Every requirement traced</b><span>each item of the client's requirements document is mapped to code and tests</span></div>
+        </div>
+      </article>
+
       <div class="proj-pair">
         <article class="proj">
-          <h3>Software effort estimation</h3>
-          <div class="proj-meta">Ensemble machine learning, Apr 2022</div>
-          <p>A preprocessing and benchmarking pipeline across 6 historical software-project datasets (COCOMO, Desharnais, NASA, China, Maxwell, Kemerer), comparing 5 regression models and a VotingRegressor ensemble on 6 metrics. Tree-based boosters clearly beat linear baselines on small-sample effort data.</p>
-          <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>XGBoost</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li></ul>
+          <h3>Software development effort estimation</h3>
+          <div class="proj-meta">Genetic Algorithm with stacking, May 2022, team of 6</div>
+          <p>Predicts how much effort a software project will take, on 4 public PROMISE datasets (China, COCOMO81, Maxwell, Desharnais). A Genetic Algorithm picks the features, 6 regression models are tuned with GridSearchCV and stacked in a StackingRegressor, reaching R² of 0.956 on China and 0.886 on Maxwell, better than every single model and published baseline on RMSE for both. Deployed as a Flask web app.</p>
+          <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>XGBoost</li><li>Genetic Algorithm</li><li>Pandas</li><li>NumPy</li><li>Flask</li></ul>
         </article>
         <article class="proj">
           <h3>Video captioning for assistive vision</h3>
