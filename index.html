@@ -155,8 +155,14 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
 .edu .grade{font:800 30px var(--display);color:var(--signal);margin-top:14px;letter-spacing:-.02em}
 .edu .grade span{font-size:16px;color:var(--ink-2);font-weight:600}
 .proj.card{border-top:1px solid var(--line);padding:28px}
-.pub h3{font-size:22px;margin-bottom:6px}
-.pub p:last-child{margin-bottom:0}
+.pub h3{font-size:24px;margin-bottom:8px}
+.pub h3 a{color:var(--ink);text-decoration:none}
+.pub h3 a:hover{text-decoration:underline}
+.pub-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pill{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--signal-soft);color:var(--signal)}
+.authors{margin:0 0 4px;color:var(--ink-2)}
+.authors b{color:var(--ink)}
+
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
 .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px 24px}
 .skill-card:first-child{grid-column:1/-1}
@@ -413,9 +419,13 @@ footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;border-top:1px soli
     <div class="wrap">
       <div class="sec-head"><h2>Research</h2><p>Publication</p></div>
       <article class="card pub">
-        <h3>A Methodical Analysis on Image Captioning Techniques</h3>
-        <p class="org">Journal of Advanced Research in Image Processing and Applications, Vol. 4, Issue 1, 2021</p>
-        <p>A survey of computer vision and neural image captioning methods.</p>
+        <div class="pub-top"><span class="pill">Peer-reviewed journal article</span><span class="when">2021</span></div>
+        <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=J9Eg3cgAAAAJ&amp;cstart=20&amp;pagesize=80&amp;citation_for_view=J9Eg3cgAAAAJ:4TOpqqG69KYC" target="_blank" rel="noopener">A Methodical Analysis on Image Captioning Techniques</a></h3>
+        <p class="authors">Pilli Vijay Lakshmanrao, <b>Kotta Vijay Kumar</b>, Mekathoti Tejaswi, K Lakshman Rao</p>
+        <p class="org"><i>Journal of Advanced Research in Image Processing and Applications</i>, Vol. 4, Issue 1, pp. 7–11, 2021. Advanced Research Publications.</p>
+        <p>A survey of how computers write a sentence describing an image, combining computer vision and natural language processing. It compares the three main approaches: encoder-decoder models (a CNN reads the image and an LSTM writes the caption, including a deep hierarchical encoder-decoder network), global and local attention mechanisms, and object detection with sliding windows, image segmentation and selective search. It also covers uses such as describing scenes for visually impaired people.</p>
+        <ul class="tags"><li>Image captioning</li><li>Computer vision</li><li>NLP</li><li>CNN</li><li>LSTM</li><li>Encoder-decoder</li><li>Attention mechanism</li><li>Object detection</li></ul>
+        <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=J9Eg3cgAAAAJ&amp;cstart=20&amp;pagesize=80&amp;citation_for_view=J9Eg3cgAAAAJ:4TOpqqG69KYC" target="_blank" rel="noopener">View on Google Scholar</a></div>
       </article>
     </div>
   </section>
